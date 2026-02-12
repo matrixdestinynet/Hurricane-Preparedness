@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hurricane Preparedness: Yard Debris Management for Lakeland-Area Homes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #f97316;
+            --primary-light: #ffedd5;
+            --storm-color: #2563eb;
+            --projectile-color: #dc2626;
+            --debris-color: #b45309;
+            --secure-color: #16a34a;
+            --polk-green: #0f766e;
+            --light: #ffffff;
+            --dark: #1e293b;
+            --gray: #64748b;
+            --gray-light: #f8fafc;
+            --border-radius: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: var(--dark);
+            line-height: 1.7;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #c2410c 0%, var(--primary) 100%);
+            color: white;
+            padding: 60px 40px 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        .header-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 3rem;
+            opacity: 0.1;
+        }
+
+        h1 {
+            font-size: 2.3rem;
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            margin-bottom: 25px;
+            font-weight: 300;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-bottom: 4px solid var(--primary);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        /* Lakeland Alert */
+        .lakeland-alert {
+            background: #fefce8;
+            border-left: 6px solid var(--storm-color);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 30px 0;
+        }
+
+        /* Central Florida Landscape */
+        .landscape-section {
+            padding: 40px;
+            background: #f0fdf4;
+            border-top: 1px solid #bbf7d0;
+            border-bottom: 1px solid #bbf7d0;
+        }
+
+        .tree-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .tree-card {
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-left: 6px solid var(--debris-color);
+        }
+
+        .tree-icon {
+            font-size: 2rem;
+            color: var(--debris-color);
+            margin-bottom: 15px;
+        }
+
+        /* Checklist Section */
+        .checklist-section {
+            padding: 40px;
+        }
+
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .checklist-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-left: 6px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .checklist-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .yard-card { border-left-color: var(--debris-color); }
+        .loose-card { border-left-color: var(--projectile-color); }
+        .disposal-card { border-left-color: var(--polk-green); }
+
+        .checklist-icon {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        .yard-card .checklist-icon { color: var(--debris-color); }
+        .loose-card .checklist-icon { color: var(--projectile-color); }
+        .disposal-card .checklist-icon { color: var(--polk-green); }
+
+        .checklist-title {
+            font-size: 1.3rem;
+            color: var(--dark);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .checklist-items {
+            list-style: none;
+            margin: 15px 0;
+        }
+
+        .checklist-items li {
+            padding: 10px 0 10px 25px;
+            position: relative;
+        }
+
+        .checklist-items li:before {
+            font-family: "Font Awesome 6 Free";
+            position: absolute;
+            left: 0;
+            font-weight: 900;
+        }
+
+        .yard-card .checklist-items li:before {
+            content: "\f06c";
+            color: var(--debris-color);
+        }
+
+        .loose-card .checklist-items li:before {
+            content: "\f071";
+            color: var(--projectile-color);
+        }
+
+        .disposal-card .checklist-items li:before {
+            content: "\f00c";
+            color: var(--polk-green);
+        }
+
+        /* Polk County Disposal */
+        .disposal-section {
+            padding: 40px;
+            background: #f8fafc;
+        }
+
+        .facility-highlight {
+            display: flex;
+            background: white;
+            padding: 25px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--polk-green);
+            margin: 25px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .disposal-tip {
+            background: #dbeafe;
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--storm-color);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 40px;
+            background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%);
+            text-align: center;
+        }
+
+        .resource-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .resource-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 14px 28px;
+            background: white;
+            color: var(--primary);
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            border: 1px solid var(--gray-light);
+        }
+
+        .resource-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.12);
+            color: #c2410c;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-primary:hover {
+            background: #c2410c;
+            color: white;
+        }
+
+        /* Minimal Animation */
+        @keyframes gentlePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .pulse-element {
+            animation: gentlePulse 4s infinite ease-in-out;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--gray-light);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .checklist-section, .landscape-section, .disposal-section, .cta-section {
+                padding: 25px;
+            }
+            
+            .checklist-grid, .tree-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .resource-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .resource-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-icon">
+                <i class="fas fa-hurricane"></i>
+            </div>
+            <h1>Hurricane Preparedness: Proactive Yard Debris Management for Lakeland-Area Homes</h1>
+            <p class="tagline">Central Florida's Storm Season • Projectile Prevention • Polk County Disposal</p>
+            <div style="background: rgba(255, 255, 255, 0.15); color: white; padding: 10px 20px; border-radius: 50px; display: inline-block; margin-top: 10px; font-size: 0.9rem;">
+                <i class="fas fa-tree"></i> Lakeland • Plant City • Winter Haven • Auburndale
+            </div>
+        </header>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">119</div>
+                <p style="color: var(--gray);">mph — Hurricane Charley (2004)</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">74%</div>
+                <p style="color: var(--gray);">Storm damage from projectiles</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">30'</div>
+                <p style="color: var(--gray);">Lakeland oak height = debris radius</p>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4</div>
+                <p style="color: var(--gray);">Polk Co. drop-off centers</p>
+            </div>
+        </div>
+
+        <div class="lakeland-alert">
+            <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
+                <div style="font-size: 2.5rem;">
+                    <i class="fas fa-house-flag" style="color: var(--storm-color);"></i>
+                </div>
+                <div>
+                    <h3 style="color: var(--dark); margin-bottom: 10px;">🌪️ Lakeland's Storm Season Reality</h3>
+                    <p style="color: var(--dark);">Central Florida's lush landscaping—mature oaks, palms, and pines—becomes hazardous projectiles when hurricane-force winds arrive. <strong>Lakeland's position in the state's interior offers no protection</strong> from debris carried by spiraling bands. Proactive yard debris management is the single most effective step homeowners can take to protect property and expedite post-storm recovery. This guide provides a seasonal checklist tailored to Lakeland's landscape.</p>
+                </div>
+            </div>
+        </div>
+
+        <section class="landscape-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">🌿 Lakeland's High-Risk Landscape</h2>
+            
+            <div class="tree-grid">
+                <div class="tree-card">
+                    <div class="tree-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h4 style="color: var(--dark);">Live Oaks</h4>
+                    <p>Mature canopy up to 60-80 ft. <strong>Primary risk:</strong> Massive limb failure, uprooting in saturated soil. <strong>Action:</strong> Inspect for dead limbs, thinning canopy every 2-3 years.</p>
+                </div>
+                <div class="tree-card">
+                    <div class="tree-icon">
+                        <i class="fas fa-pagelines"></i>
+                    </div>
+                    <h4 style="color: var(--dark);">Sabal Palms</h4>
+                    <p>State tree, abundant in Lakeland. <strong>Primary risk:</strong> Fronds become 20+ mph sails, green fronds can detach. <strong>Action:</strong> Remove dead fronds annually; green fronds only if hazard.</p>
+                </div>
+                <div class="tree-card pulse-element">
+                    <div class="tree-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4 style="color: var(--dark);">Pines (Slash, Longleaf)</h4>
+                    <p>Common in older Lakeland neighborhoods. <strong>Primary risk:</strong> Shallow roots, whole-tree failure. <strong>Action:</strong> Arborist assessment for lean/disease; clear deadfall.</p>
+                </div>
+            </div>
+        </section>
+
+        <main class="checklist-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">✅ Pre-Storm Yard Debris Checklist</h2>
+            
+            <div class="checklist-grid">
+                <div class="checklist-card yard-card">
+                    <div class="checklist-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <div class="checklist-title">Green Waste & Vegetation</div>
+                    <ul class="checklist-items">
+                        <li>Prune dead branches ≥2" diameter within 30' of structure</li>
+                        <li>Remove all hanging, broken, or diseased limbs</li>
+                        <li>Clear gutters of pine needles, live oak leaves</li>
+                        <li>Bag loose leaves and pine straw (paper bags only)</li>
+                        <li>Eliminate "ladder fuels" — branches within 6' of ground</li>
+                        <li>Relocate firewood, lumber piles 30'+ from home</li>
+                    </ul>
+                    <p style="margin-top: 20px; color: var(--debris-color);"><strong>⏳ Deadline:</strong> Complete by May 31 — before tropical moisture</p>
+                </div>
+                
+                <div class="checklist-card loose-card">
+                    <div class="checklist-icon">
+                        <i class="fas fa-couch"></i>
+                    </div>
+                    <div class="checklist-title">Loose Outdoor Items</div>
+                    <ul class="checklist-items">
+                        <li>Patio furniture, umbrellas, cushions</li>
+                        <li>Grills, propane tanks (store in shed/garage)</li>
+                        <li>Trash cans, recycling bins (overturned or stored)</li>
+                        <li>Children's playsets, trampolines (anchor or disassemble)</li>
+                        <li>Garden tools, hoses, potted plants</li>
+                        <li>Yard decorations, wind chimes, flags</li>
+                    </ul>
+                    <p style="margin-top: 20px; color: var(--projectile-color);"><strong>💨 40 mph winds:</strong> Loose items become airborne</p>
+                </div>
+                
+                <div class="checklist-card disposal-card">
+                    <div class="checklist-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="checklist-title">Responsible Disposal (Polk Co.)</div>
+                    <ul class="checklist-items">
+                        <li><strong>Combee Road</strong> — Lakeland: yard debris, metal, appliances</li>
+                        <li><strong>North Central Landfill</strong> — Winter Haven: all debris, fees apply</li>
+                        <li><strong>Haines City</strong> — Moore Rd: yard debris, cardboard</li>
+                        <li><strong>Eagle Lake</strong> — electronics, used oil, yard waste</li>
+                    </ul>
+                    <p style="margin-top: 20px; color: var(--polk-green);"><strong>🆔 Proof of residency required</strong> — FL DL + Polk County address</p>
+                </div>
+            </div>
+        </main>
+
+        <section class="disposal-section">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">Polk County: Hurricane Debris Disposal</h2>
+            
+            <div class="facility-highlight">
+                <div style="flex: 1;">
+                    <h4 style="color: var(--polk-green); margin-bottom: 15px;">🏭 North Central Landfill</h4>
+                    <p><strong>📍 3110 W. Carter Rd, Winter Haven, FL 33880</strong></p>
+                    <p><strong>🕒 Mon-Fri 7:30-5:00, Sat 7:30-12:00</strong></p>
+                    <p><strong>📞 863-284-4319</strong></p>
+                    <p style="margin-top: 15px;"><strong>Yard debris rates:</strong> $15 minimum (0-300 lbs), $45/ton over.</p>
+                    <p><span style="background: var(--primary-light); padding: 4px 12px; border-radius: 50px;">🆔 Resident ID required</span></p>
+                </div>
+                <div style="flex: 1;">
+                    <h4 style="color: var(--polk-green); margin-bottom: 15px;">📍 Lakeland Citizen Drop-Off</h4>
+                    <p><strong>Combee Road Facility</strong> — 2500 Combee Rd</p>
+                    <p><strong>🕒 Mon-Sat 7:30-5:00</strong></p>
+                    <p><strong>✅ Free yard debris (with ID)</strong> — up to 4 cubic yards</p>
+                    <p>No commercial vehicles, no trailers >14 ft.</p>
+                </div>
+            </div>
+            
+            <div class="disposal-tip">
+                <div style="display: flex; align-items: center; gap: 15px;">
+                    <i class="fas fa-lightbulb" style="font-size: 1.8rem; color: var(--storm-color);"></i>
+                    <div>
+                        <strong>Pre-storm window:</strong> Polk County typically waives yard debris disposal fees for 7-14 days before projected landfall. <strong>Monitor polk-county.net</strong> or call 863-284-4319 for emergency declarations.
+                    </div>
+                </div>
+            </div>
+            
+            <div style="margin-top: 30px; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+                <div style="background: white; padding: 20px; border-radius: 12px;">
+                    <h4 style="color: var(--dark); margin-bottom: 10px;">🚫 Never Place Curbside</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 5px 0;">✗ Plastic bags (yard waste)</li>
+                        <li style="padding: 5px 0;">✗ Treated lumber</li>
+                        <li style="padding: 5px 0;">✗ Paint, chemicals (HHW)</li>
+                        <li style="padding: 5px 0;">✗ Construction debris</li>
+                    </ul>
+                </div>
+                <div style="background: white; padding: 20px; border-radius: 12px;">
+                    <h4 style="color: var(--dark); margin-bottom: 10px;">📦 Bundle Requirements</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="padding: 5px 0;">✓ Max 4 ft length</li>
+                        <li style="padding: 5px 0;">✓ Max 6" diameter</li>
+                        <li style="padding: 5px 0;">✓ Natural fiber twine only</li>
+                        <li style="padding: 5px 0;">✓ 40 lbs max per bundle</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 40px; background: #ecfdf5;">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">📆 Lakeland-Area Seasonal Timeline</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 25px;">
+                <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; color: var(--debris-color); margin-bottom: 10px;">🌸</div>
+                    <h4 style="color: var(--dark);">February – April</h4>
+                    <p><strong>Optimal trimming window</strong><br>Dormant season, lower insect activity, less stress on oaks/pines.</p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; color: var(--storm-color); margin-bottom: 10px;">☀️</div>
+                    <h4 style="color: var(--dark);">May – June</h4>
+                    <p><strong>Final pre-storm clearance</strong><br>Complete all debris removal by June 1. Polk Co. amnesty events.</p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; color: var(--projectile-color); margin-bottom: 10px;">🌀</div>
+                    <h4 style="color: var(--dark);">July – October</h4>
+                    <p><strong>Hurricane season active</strong><br>Maintain clearance, immediate debris pickup post-storm.</p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 12px; text-align: center;">
+                    <div style="font-size: 2rem; color: var(--polk-green); margin-bottom: 10px;">🍂</div>
+                    <h4 style="color: var(--dark);">November – January</h4>
+                    <p><strong>Recovery & planning</strong><br>Assess tree health, schedule arborist for high-risk specimens.</p>
+                </div>
+            </div>
+        </section>
+
+        <section style="padding: 40px; background: white;">
+            <h2 style="color: var(--dark); margin-bottom: 20px; text-align: center;">⚠️ Lakeland's Specific Risks</h2>
+            
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <div style="background: #fff7ed; padding: 25px; border-radius: 12px;">
+                    <div style="font-size: 1.8rem; color: var(--debris-color); margin-bottom: 10px;">🏡</div>
+                    <h4 style="color: var(--dark);">Older Neighborhoods (Lake Morton, Dixieland)</h4>
+                    <p>Mature oaks planted 1920s-1950s. Extensive canopies overhanging homes, power lines. <strong>Professional assessment recommended every 5 years.</strong></p>
+                </div>
+                <div style="background: #fff7ed; padding: 25px; border-radius: 12px;">
+                    <div style="font-size: 1.8rem; color: var(--debris-color); margin-bottom: 10px;">🏘️</div>
+                    <h4 style="color: var(--dark);">Newer Developments (South Lakeland)</h4>
+                    <p>Younger trees, but often fast-growing species with weaker wood. <strong>Check stakes, guy wires; remove deadwood annually.</strong></p>
+                </div>
+                <div style="background: #fff7ed; padding: 25px; border-radius: 12px;">
+                    <div style="font-size: 1.8rem; color: var(--debris-color); margin-bottom: 10px;">💧</div>
+                    <h4 style="color: var(--dark);">Saturated Soil Factor</h4>
+                    <p>Lakeland's high water table + summer rains = loose root systems. <strong>Monitor leaning trees post-storm.</strong></p>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <h3 style="color: var(--dark); margin-bottom: 15px;">When Debris Management Overwhelms</h3>
+            <p style="color: var(--gray); margin-bottom: 20px; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Large trees, full property cleanouts, or post-storm recovery often exceed homeowner capacity. Professional junk removal services provide efficient hauling to Polk County disposal facilities—freeing you to focus on family safety.
+            </p>
+            
+            <div class="resource-links">
+                <a href="https://junkbytuckllc.com/" class="resource-btn btn-primary">
+                    <i class="fas fa-hammer"></i> Demolition
+                </a>
+                <a href="https://share.google/8afdI3N9Z7G6lsF60" class="resource-btn">
+                    <i class="fas fa-star"></i> reviews
+                </a>
+                <a href="https://matrixdestinynet.github.io/Homeowner-s-Guide-to-Polk-County/" class="resource-btn">
+                    <i class="fab fa-github"></i> Github Resources
+                </a>
+            </div>
+            
+            <div style="margin-top: 30px; padding: 20px; background: white; border-radius: 12px; font-size: 0.9rem; color: var(--gray);">
+                <i class="fas fa-lightbulb" style="color: var(--primary); margin-right: 8px;"></i>
+                <strong>Lakeland hurricane tip:</strong> Polk County's "Collector" app provides real-time storm debris pickup maps. Download before hurricane season. For HHW (paint, oil, batteries), call 863-284-4319 for appointment—<strong>never place with yard debris.</strong>
+            </div>
+        </section>
+
+        <footer>
+            <p>© 2026 Lakeland Hurricane Preparedness | Polk County Waste & Recycling | Updated February 2026</p>
+            <p style="margin-top: 10px;">Emergency management: 863-284-4319 (Polk Co. Solid Waste) | 863-519-8778 (Polk Emergency Management)</p>
+        </footer>
+    </div>
+</body>
+</html>
